@@ -1,0 +1,60 @@
+<view class="page" hidden="{{cameraVisible}}">
+  <view class="control-bar">
+    <view class="title">电子沙漏</view>
+    <view class="subtitle">{{tips}}</view>
+    <view class="timer-row">
+      <button
+        wx:for="{{timerPresets}}"
+        wx:key="seconds"
+        class="timer-btn {{selectedDurationSec === item.seconds ? 'timer-btn-active' : ''}}"
+        data-seconds="{{item.seconds}}"
+        bindtap="handleSelectDuration"
+        disabled="{{stage === 'processing' || stage === 'animating'}}"
+      >
+        {{item.label}}
+      </button>
+    </view>
+  </view>
+
+  <view class="canvas-card">
+    <canvas
+      type="2d"
+      id="hourglassCanvas"
+      class="hourglass-canvas"
+      bindtap="handleCanvasTap"
+      bindtouchend="handleCanvasTap"
+    ></canvas>
+    <canvas type="2d" id="processCanvas" class="process-canvas"></canvas>
+  </view>
+
+</view>
+
+<view class="camera-overlay" wx:if="{{cameraVisible}}">
+  <view class="camera-panel">
+    <camera
+      id="camera"
+      class="camera"
+      mode="normal"
+      device-position="back"
+      flash="off"
+      resolution="high"
+      frame-size="small"
+      bindinitdone="handleCameraInitDone"
+      binderror="handleCameraError"
+    ></camera>
+    <view class="camera-actions">
+      <button class="ghost-btn" bindtap="handleCloseCamera" disabled="{{stage === 'processing'}}">
+        取消
+      </button>
+      <button
+        class="primary-btn"
+        type="primary"
+        bindtap="handleTakePhoto"
+        loading="{{stage === 'processing'}}"
+        disabled="{{stage === 'processing'}}"
+      >
+        {{stage === 'processing' ? '处理中...' : '拍照'}}
+      </button>
+    </view>
+  </view>
+</view>

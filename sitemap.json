@@ -1,0 +1,9 @@
+{
+  "desc": "电子沙漏 Demo 站点地图",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

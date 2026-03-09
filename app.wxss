@@ -1,0 +1,5 @@
+page {
+  background: #0b1020;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
